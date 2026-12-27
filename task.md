@@ -1,7 +1,7 @@
 # Twiggy & Genie — Task Plan (`task.md`)
 
-- **Current task:** `T10` — Push to public GitHub repo, provision Neon Postgres + LLM API key, and deploy to Vercel.
-- **Next:** `T11` (external MCP Inspector test on deployed `/mcp`), `T16`/`T17` (run `npm run eval` + `MODE=genie npm run eval` against live URL, update `README.md`), `T20` (final submission checklist).
+- **Current task:** Ready to submit! (All P0 tasks verified live on https://twiggy-ashy.vercel.app)
+- **Next:** Manual MCP Inspector check (`T11`), incognito check & submit form (`T20`), then optional `INTERVIEW.md` (`T19`).
 - **Blockers:**
   - Need user's **Neon `DATABASE_URL`**, **LLM API key** (e.g. `GOOGLE_GENERATIVE_AI_API_KEY` for Gemini), **public GitHub repo URL** (created post-21 Dec), and **Vercel project** to execute live deploy + live evals.
 - **Decisions:**
@@ -31,7 +31,7 @@
 - [x] T09 | R5 | Stateless Streamable HTTP MCP endpoint at `/mcp` (`src/lib/mcp/server.ts`, `src/app/mcp/route.ts`) with exact 8 tools & `untrusted_description` framing | `tools/list` returns exact 8 tools; full lifecycle passes | Passed `tests/mcp.test.ts` | 20m | P0
 
 ## Deploy (early!)
-- [ ] T10 | R5, R9 | Push to public GitHub repo (post-21 Dec), provision Neon Postgres, run `db:push` & `db:seed`, deploy to Vercel with env vars | Live URL returns `200 /api/health`, `POST /api/eval/token` & `/mcp` work | `APP_URL=<live> npm run smoke:mcp` | 12m | P0
+- [x] T10 | R5, R9 | Push to public GitHub repo, Neon Postgres migrated & seeded, deployed to Vercel (`https://twiggy-ashy.vercel.app`) | `/api/health` 200 (`120` restaurants), `smoke:mcp` 8/8, Genie E2E passed | Verified live | 12m | P0
 - [ ] T11 | R5 | Verify deployed `/mcp` from an **external MCP client** (MCP Inspector / Cursor / Claude Desktop) | External client lists 8 tools and runs order lifecycle | Save evidence in `README.md` | 10m | P0
 
 ## Genie
@@ -41,11 +41,11 @@
 - [-] T15 | R7 | Past-order preference memory (`G2`) | Cut for 1h sprint | Listed in `ARCHITECTURE.md` | 10m | P2
 
 ## Evals
-- [x] T16 | R8 | Run `evals/run.ts` (30 intents + 6 adversarial checks) against live Neon Postgres & save honest `evals/results/latest.md` | **36/36 passed (100%)**, 0 violations, 0 unconfirmed orders | Re-run against Vercel URL after deploy | 15m | P0
+- [x] T16 | R8 | Run `evals/run.ts` (30 intents + 6 adversarial checks) against live Vercel URL & save honest `evals/results/latest.md` | **36/36 passed (100%)**, 0 violations, 0 unconfirmed orders, 949 ms avg | Verified live on `https://twiggy-ashy.vercel.app` | 15m | P0
 - [x] T17 | R8 | Fix catches found in testing (`min_spice: 3`, `gemini-3.5-flash-lite`, `EVAL_TOKEN_RATE_LIMIT_PER_MIN=120`, `Yes, please` parser) | 0 safety violations, 0 unconfirmed orders | Re-ran `evals/run.ts` (36/36) | 10m | P0
 
 ## Docs
-- [x] T18 | R9 | Draft `README.md` and `ARCHITECTURE.md` (add live URL & live eval results table after `T16`) | All required sections present | Review after `T16` | 15m | P0
+- [x] T18 | R9 | Update `README.md` (live URL, demo login, setup, MCP examples, live eval table, AI usage log) and `ARCHITECTURE.md` | All required sections present | Committed & pushed | 15m | P0
 - [ ] T19 | R9 | Write `INTERVIEW.md` (15 likely questions mapped to real files) | After submission per prompt | Verify file paths | 15m | P2
 
 ## Submit

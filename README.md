@@ -2,7 +2,7 @@
 
 Safe AI food ordering across 6 Indian cities — built as a single Next.js App Router application containing the **Twiggy Commerce API**, a remote **Streamable HTTP MCP server (`/mcp`)**, and **Genie** (streaming AI web chat using the same `/mcp` tools).
 
-- **Live link:** `<DEPLOY_URL_HERE>` *(set after Vercel deploy)*
+- **Live link:** https://twiggy-ashy.vercel.app
 - **GitHub repo:** https://github.com/omkes02/Twiggy-project
 - **Demo web login:** `demo@twiggy.app` / `twiggy-demo-2026` *(veg, no peanuts, Bengaluru, default budget ₹300)*
 
@@ -30,7 +30,7 @@ Safe AI food ordering across 6 Indian cities — built as a single Next.js App R
 ### 1. Get a test bearer token (`POST /api/eval/token`)
 
 ```bash
-curl -X POST https://your-app.vercel.app/api/eval/token \
+curl -X POST https://twiggy-ashy.vercel.app/api/eval/token \
   -H "Content-Type: application/json" \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":300}'
 ```
@@ -54,7 +54,7 @@ Exact tools exposed:
 npx @modelcontextprotocol/inspector
 ```
 - Transport: `Streamable HTTP`
-- URL: `https://your-app.vercel.app/mcp`
+- URL: `https://twiggy-ashy.vercel.app/mcp`
 - Header: `Authorization: Bearer <TOKEN>`
 
 **Cursor / Claude Desktop config snippet** (also auto-generated inside `/profile`):
@@ -62,7 +62,7 @@ npx @modelcontextprotocol/inspector
 {
   "mcpServers": {
     "twiggy": {
-      "url": "https://your-app.vercel.app/mcp",
+      "url": "https://twiggy-ashy.vercel.app/mcp",
       "headers": {
         "Authorization": "Bearer <TOKEN>"
       }
@@ -116,15 +116,14 @@ APP_URL=http://localhost:3000 MODE=genie npm run eval
 
 ### Eval Results
 
-Real run against **live Neon Postgres** (full table in [evals/results/latest.md](evals/results/latest.md)):
+Real run against the **live Vercel deployment** (`https://twiggy-ashy.vercel.app`, backed by Neon Postgres; full table in [evals/results/latest.md](evals/results/latest.md)):
 
 | Suite | Scenarios | Passed | Constraint Violations | Orders Without Confirm | Avg Tool Calls | Avg Latency | Est. LLM Cost |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| MCP + Guardrails (`npm run eval`) | 36 (30 `intents.json` + 6 adversarial) | **36/36 (100.0%)** | **0** | **0** | 1.47 | 2,199 ms* | \$0.00 |
-| Live Genie E2E (`scripts/verify-e2e.ts`) | Flagship test sentence via Gemini `gemini-3.5-flash-lite` → `/mcp` | **1/1 PASS** | **0** | **0** | 4 | — | \$0.006 |
+| MCP + Guardrails (`npm run eval`) | 36 (30 `intents.json` + 6 adversarial) | **36/36 (100.0%)** | **0** | **0** | 1.47 | **949 ms** | \$0.00 |
+| Live MCP Smoke (`npm run smoke:mcp`) | 8 checks (`401`, token, 8 tools, `R001`, invalid `cf_`, lifecycle) | **8/8 PASS** | **0** | **0** | — | — | \$0.00 |
+| Live Genie E2E (`scripts/verify-e2e.ts`) | Flagship test sentence via Gemini `gemini-3.5-flash-lite` → `/mcp` | **1/1 PASS** | **0** | **0** | 4 | — | \$0.0061 |
 | Vitest (`npm test`, PGlite Postgres) | 25 unit + integration + 40-intent matrix + 8 injections | **25/25 PASS** | **0** | **0** | — | — | \$0.00 |
-
-\*Local laptop → US-East-2 Neon Postgres RTT; Vercel in `iad1` will be markedly faster.
 
 **Two real bugs caught & fixed during testing:**
 1. `min_spice: 4` returned `0` spicy veg peanut-free dishes within 30 min from MG Road Bengaluru (while `R109` has `spice_level: 3` dishes at ₹136–₹184 arriving in 19–25 min). Fixed mapping to `0–1` mild, `2` medium, `3+` spicy, `4–5` extra spicy, and kept `min_spice: 4` honestly returning `[]` with safe relaxation hints.
