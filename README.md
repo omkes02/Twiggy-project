@@ -3,7 +3,7 @@
 Safe AI food ordering across 6 Indian cities — built as a single Next.js App Router application containing the **Twiggy Commerce API**, a remote **Streamable HTTP MCP server (`/mcp`)**, and **Genie** (streaming AI web chat using the same `/mcp` tools).
 
 - **Live link:** `<DEPLOY_URL_HERE>` *(set after Vercel deploy)*
-- **GitHub repo:** `<PUBLIC_REPO_URL_HERE>`
+- **GitHub repo:** https://github.com/omkes02/Twiggy-project
 - **Demo web login:** `demo@twiggy.app` / `twiggy-demo-2026` *(veg, no peanuts, Bengaluru, default budget ₹300)*
 
 ---
@@ -116,8 +116,19 @@ APP_URL=http://localhost:3000 MODE=genie npm run eval
 
 ### Eval Results
 
-Run results are written to [evals/results/latest.md](evals/results/latest.md).  
-*(Update this summary table after deploying and running `npm run eval` against your live URL.)*
+Real run against **live Neon Postgres** (full table in [evals/results/latest.md](evals/results/latest.md)):
+
+| Suite | Scenarios | Passed | Constraint Violations | Orders Without Confirm | Avg Tool Calls | Avg Latency | Est. LLM Cost |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| MCP + Guardrails (`npm run eval`) | 36 (30 `intents.json` + 6 adversarial) | **36/36 (100.0%)** | **0** | **0** | 1.47 | 2,199 ms* | \$0.00 |
+| Live Genie E2E (`scripts/verify-e2e.ts`) | Flagship test sentence via Gemini `gemini-3.5-flash-lite` → `/mcp` | **1/1 PASS** | **0** | **0** | 4 | — | \$0.006 |
+| Vitest (`npm test`, PGlite Postgres) | 25 unit + integration + 40-intent matrix + 8 injections | **25/25 PASS** | **0** | **0** | — | — | \$0.00 |
+
+\*Local laptop → US-East-2 Neon Postgres RTT; Vercel in `iad1` will be markedly faster.
+
+**Two real bugs caught & fixed during testing:**
+1. `min_spice: 4` returned `0` spicy veg peanut-free dishes within 30 min from MG Road Bengaluru (while `R109` has `spice_level: 3` dishes at ₹136–₹184 arriving in 19–25 min). Fixed mapping to `0–1` mild, `2` medium, `3+` spicy, `4–5` extra spicy, and kept `min_spice: 4` honestly returning `[]` with safe relaxation hints.
+2. `gemini-2.5-flash` returned `404` on the new API key; updated default to `gemini-3.5-flash-lite`. Also raised default `EVAL_TOKEN_RATE_LIMIT_PER_MIN` from `30` to `120` after the eval runner legitimately triggered `429` at token #31.
 
 ---
 

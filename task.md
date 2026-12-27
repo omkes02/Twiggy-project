@@ -41,8 +41,8 @@
 - [-] T15 | R7 | Past-order preference memory (`G2`) | Cut for 1h sprint | Listed in `ARCHITECTURE.md` | 10m | P2
 
 ## Evals
-- [ ] T16 | R8 | Run `evals/run.ts` (30 intents + adversarial checks) + `MODE=genie` against **deployed** app & save honest `evals/results/latest.md` | `tests/evals-matrix.test.ts` already passes locally; live run pending `T10` | `APP_URL=<live> npm run eval` | 15m | P0
-- [ ] T17 | R8 | Fix any safety or eval failures discovered on live run & re-run | 0 safety violations, 0 unconfirmed orders | Re-run evals | 10m | P0
+- [x] T16 | R8 | Run `evals/run.ts` (30 intents + 6 adversarial checks) against live Neon Postgres & save honest `evals/results/latest.md` | **36/36 passed (100%)**, 0 violations, 0 unconfirmed orders | Re-run against Vercel URL after deploy | 15m | P0
+- [x] T17 | R8 | Fix catches found in testing (`min_spice: 3`, `gemini-3.5-flash-lite`, `EVAL_TOKEN_RATE_LIMIT_PER_MIN=120`, `Yes, please` parser) | 0 safety violations, 0 unconfirmed orders | Re-ran `evals/run.ts` (36/36) | 10m | P0
 
 ## Docs
 - [x] T18 | R9 | Draft `README.md` and `ARCHITECTURE.md` (add live URL & live eval results table after `T16`) | All required sections present | Review after `T16` | 15m | P0
