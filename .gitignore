@@ -22,4 +22,10 @@ next-env.d.ts
 /coverage
 /tmp
 /.vercel
+
+# internal planning & one-off local helper files (kept local, excluded from git)
+SPEC.md
+task.md
+scripts/setup-neon.ts
+data/twiggy_genie_v1/*.csv
 .neon
