@@ -23,8 +23,8 @@ const evalTokenSchema = z.object({
 export async function POST(req: Request) {
   try {
     const ip = getClientIp(req);
-    const limit = Number(process.env.EVAL_TOKEN_RATE_LIMIT_PER_MIN ?? "30");
-    checkRateLimit(`eval-token:${ip}`, Number.isFinite(limit) ? limit : 30, 60_000);
+    const limit = Number(process.env.EVAL_TOKEN_RATE_LIMIT_PER_MIN ?? "120");
+    checkRateLimit(`eval-token:${ip}`, Number.isFinite(limit) ? limit : 120, 60_000);
 
     const body = await req.json();
     const parsed = evalTokenSchema.parse(body);

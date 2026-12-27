@@ -49,7 +49,7 @@ export function getConfiguredModel(): ConfiguredModel {
 
   const apiKey = process.env.GOOGLE_GENERATIVE_AI_API_KEY;
   if (!apiKey) throw new Error("GOOGLE_GENERATIVE_AI_API_KEY is missing.");
-  const modelId = process.env.LLM_MODEL ?? "gemini-2.5-flash";
+  const modelId = process.env.LLM_MODEL ?? "gemini-3.5-flash-lite";
   const google = createGoogleGenerativeAI({ apiKey });
   return { provider: "google", modelId, model: google(modelId) };
 }

@@ -2,6 +2,8 @@
  * Standalone smoke test for any local or deployed Twiggy MCP server.
  * Usage: APP_URL=https://your-app.vercel.app npm run smoke:mcp
  */
+export {};
+
 const baseUrl = (process.env.APP_URL ?? "http://localhost:3000").replace(/\/$/, "");
 const mcpUrl = `${baseUrl}/mcp`;
 
