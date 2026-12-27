@@ -1,0 +1,24 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# env / secrets (never commit!)
+.env
+.env.*
+!.env.example
+
+# local misc
+.DS_Store
+*.log
+*.zip
+/coverage
+/tmp
+/.vercel
